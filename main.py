@@ -1,23 +1,15 @@
-import tkinter as tk
+import sys
+from PyQt6.QtWidgets import QApplication, QMainWindow
+from untitled import Ui_MainWindow
 
-window = tk.Tk()
-window.title("Мой ToDo-лист")
+class DoorApp(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.ui = Ui_MainWindow()
+        self.ui.setupUi(self)
 
-entry = tk.Entry(window, width=40)
-entry.pack(pady=10)
-
-
-def add_task():
-    task = entry.get()
-    if task:
-        listbox.insert(tk.END, task)
-        entry.delete(0, tk.END)
-
-
-btn = tk.Button(window, text="Добавить задачу", command=add_task)
-btn.pack()
-
-listbox = tk.Listbox(window, width=50)
-listbox.pack(pady=10)
-
-window.mainloop()
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = DoorApp()
+    window.show()
+    sys.exit(app.exec())

@@ -12,17 +12,15 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(686, 593)
-        MainWindow.setStyleSheet("/* --- Общие настройки окна --- */\n"
-"QMainWindow {\n"
+        MainWindow.resize(890, 613)
+        MainWindow.setStyleSheet("QMainWindow {\n"
 "    background-color: #f5f6fa;\n"
 "}\n"
 "\n"
-"/* --- Рамки для групп --- */\n"
 "QGroupBox {\n"
 "    border: 2px solid #dcdde1;\n"
 "    border-radius: 8px;\n"
-"    margin-top: 1.5em; /* Отступ сверху для заголовка */\n"
+"    margin-top: 1.5em;\n"
 "    padding: 15px;\n"
 "    background-color: #ffffff;\n"
 "    font-weight: bold;\n"
@@ -37,13 +35,11 @@ class Ui_MainWindow(object):
 "    color: #353b48;\n"
 "}\n"
 "\n"
-"/* --- Текст --- */\n"
 "QLabel {\n"
 "    color: #2f3640;\n"
 "    font-size: 13px;\n"
 "}\n"
 "\n"
-"/* --- Обычные кнопки --- */\n"
 "QPushButton {\n"
 "    background-color: #f1f2f6;\n"
 "    border: 1px solid #ced6e0;\n"
@@ -62,43 +58,52 @@ class Ui_MainWindow(object):
 "    background-color: #ced6e0;\n"
 "}\n"
 "\n"
-"/* --- Цветные кнопки (Текст белый для контраста) --- */\n"
-"QPushButton#btnOpen { \n"
-"    background-color: #2ed573; \n"
-"    border: 1px solid #26a65b; \n"
-"    color: #ffffff; \n"
+"QPushButton#btnOpen {\n"
+"    background-color: #2ed573;\n"
+"    border: 1px solid #26a65b;\n"
+"    color: #ffffff;\n"
 "}\n"
-"QPushButton#btnOpen:hover { background-color: #26a65b; }\n"
 "\n"
-"QPushButton#btnClose { \n"
-"    background-color: #ff4757; \n"
-"    border: 1px solid #e84118; \n"
-"    color: #ffffff; \n"
+"QPushButton#btnOpen:hover {\n"
+"    background-color: #26a65b;\n"
 "}\n"
-"QPushButton#btnClose:hover { background-color: #e84118; }\n"
 "\n"
-"QPushButton#btnLock { \n"
-"    background-color: #c0392b; \n"
-"    border: 1px solid #962d22; \n"
-"    color: #ffffff; \n"
+"QPushButton#btnClose {\n"
+"    background-color: #ff4757;\n"
+"    border: 1px solid #e84118;\n"
+"    color: #ffffff;\n"
 "}\n"
-"QPushButton#btnLock:hover { background-color: #962d22; }\n"
 "\n"
-"QPushButton#btnUnlock { \n"
-"    background-color: #ffa502; \n"
-"    border: 1px solid #e67e22; \n"
-"    color: #ffffff; /* Сделал текст белым */\n"
+"QPushButton#btnClose:hover {\n"
+"    background-color: #e84118;\n"
 "}\n"
-"QPushButton#btnUnlock:hover { background-color: #e67e22; }\n"
 "\n"
-"/* --- Неактивные кнопки --- */\n"
+"QPushButton#btnLock {\n"
+"    background-color: #c0392b;\n"
+"    border: 1px solid #962d22;\n"
+"    color: #ffffff;\n"
+"}\n"
+"\n"
+"QPushButton#btnLock:hover {\n"
+"    background-color: #962d22;\n"
+"}\n"
+"\n"
+"QPushButton#btnUnlock {\n"
+"    background-color: #ffa502;\n"
+"    border: 1px solid #e67e22;\n"
+"    color: #ffffff;\n"
+"}\n"
+"\n"
+"QPushButton#btnUnlock:hover {\n"
+"    background-color: #e67e22;\n"
+"}\n"
+"\n"
 "QPushButton:disabled {\n"
 "    background-color: #f1f2f6;\n"
 "    color: #a4b0be;\n"
 "    border: 1px solid #ced6e0;\n"
 "}\n"
 "\n"
-"/* --- Поле ввода (SpinBox) --- */\n"
 "QSpinBox {\n"
 "    background-color: #ffffff;\n"
 "    border: 2px solid #ced6e0;\n"
@@ -108,42 +113,21 @@ class Ui_MainWindow(object):
 "    font-weight: bold;\n"
 "    min-width: 60px;\n"
 "}\n"
+"\n"
 "QSpinBox:focus {\n"
 "    border-color: #3498db;\n"
 "}")
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
         self.centralwidget.setStyleSheet("")
         self.centralwidget.setObjectName("centralwidget")
-        self.verticalLayoutWidget_2 = QtWidgets.QWidget(parent=self.centralwidget)
-        self.verticalLayoutWidget_2.setGeometry(QtCore.QRect(40, 20, 628, 486))
-        self.verticalLayoutWidget_2.setObjectName("verticalLayoutWidget_2")
-        self.mainLaayout = QtWidgets.QVBoxLayout(self.verticalLayoutWidget_2)
-        self.mainLaayout.setContentsMargins(0, 0, 0, 0)
-        self.mainLaayout.setObjectName("mainLaayout")
-        self.GroupLock = QtWidgets.QVBoxLayout()
-        self.GroupLock.setObjectName("GroupLock")
-        self.groupManual = QtWidgets.QGroupBox(parent=self.verticalLayoutWidget_2)
-        self.groupManual.setObjectName("groupManual")
-        self.formLayout = QtWidgets.QFormLayout(self.groupManual)
-        self.formLayout.setObjectName("formLayout")
-        self.lblState = QtWidgets.QLabel(parent=self.groupManual)
-        self.lblState.setObjectName("lblState")
-        self.formLayout.setWidget(0, QtWidgets.QFormLayout.ItemRole.SpanningRole, self.lblState)
-        self.btnOpen = QtWidgets.QPushButton(parent=self.groupManual)
-        self.btnOpen.setObjectName("btnOpen")
-        self.formLayout.setWidget(2, QtWidgets.QFormLayout.ItemRole.FieldRole, self.btnOpen)
-        self.btnClose = QtWidgets.QPushButton(parent=self.groupManual)
-        self.btnClose.setObjectName("btnClose")
-        self.formLayout.setWidget(3, QtWidgets.QFormLayout.ItemRole.FieldRole, self.btnClose)
-        self.GroupLock.addWidget(self.groupManual)
-        self.mainLaayout.addLayout(self.GroupLock)
-        self.groupAuto = QtWidgets.QGroupBox(parent=self.verticalLayoutWidget_2)
+        self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
+        self.verticalLayout.setObjectName("verticalLayout")
+        self.gridLayout_2 = QtWidgets.QGridLayout()
+        self.gridLayout_2.setObjectName("gridLayout_2")
+        self.groupAuto = QtWidgets.QGroupBox(parent=self.centralwidget)
         self.groupAuto.setObjectName("groupAuto")
         self.gridLayout = QtWidgets.QGridLayout(self.groupAuto)
         self.gridLayout.setObjectName("gridLayout")
-        self.spinDist = QtWidgets.QSpinBox(parent=self.groupAuto)
-        self.spinDist.setObjectName("spinDist")
-        self.gridLayout.addWidget(self.spinDist, 0, 1, 1, 1)
         self.btnAuto = QtWidgets.QPushButton(parent=self.groupAuto)
         self.btnAuto.setObjectName("btnAuto")
         self.gridLayout.addWidget(self.btnAuto, 5, 2, 1, 1)
@@ -159,8 +143,14 @@ class Ui_MainWindow(object):
         self.lblMode = QtWidgets.QLabel(parent=self.groupAuto)
         self.lblMode.setObjectName("lblMode")
         self.gridLayout.addWidget(self.lblMode, 5, 0, 1, 1)
-        self.mainLaayout.addWidget(self.groupAuto)
-        self.groupLock = QtWidgets.QGroupBox(parent=self.verticalLayoutWidget_2)
+        self.spinDist = QtWidgets.QSpinBox(parent=self.groupAuto)
+        self.spinDist.setObjectName("spinDist")
+        self.gridLayout.addWidget(self.spinDist, 0, 1, 1, 1)
+        self.gridLayout_2.addWidget(self.groupAuto, 1, 0, 1, 1)
+        self.GroupLock = QtWidgets.QVBoxLayout()
+        self.GroupLock.setObjectName("GroupLock")
+        self.gridLayout_2.addLayout(self.GroupLock, 2, 0, 1, 1)
+        self.groupLock = QtWidgets.QGroupBox(parent=self.centralwidget)
         self.groupLock.setObjectName("groupLock")
         self.formLayout_2 = QtWidgets.QFormLayout(self.groupLock)
         self.formLayout_2.setObjectName("formLayout_2")
@@ -173,7 +163,35 @@ class Ui_MainWindow(object):
         self.lblLockSt = QtWidgets.QLabel(parent=self.groupLock)
         self.lblLockSt.setObjectName("lblLockSt")
         self.formLayout_2.setWidget(1, QtWidgets.QFormLayout.ItemRole.SpanningRole, self.lblLockSt)
-        self.mainLaayout.addWidget(self.groupLock)
+        self.tableHistory = QtWidgets.QTableWidget(parent=self.groupLock)
+        self.tableHistory.setObjectName("tableHistory")
+        self.tableHistory.setColumnCount(4)
+        self.tableHistory.setRowCount(0)
+        item = QtWidgets.QTableWidgetItem()
+        self.tableHistory.setHorizontalHeaderItem(0, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tableHistory.setHorizontalHeaderItem(1, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tableHistory.setHorizontalHeaderItem(2, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tableHistory.setHorizontalHeaderItem(3, item)
+        self.formLayout_2.setWidget(0, QtWidgets.QFormLayout.ItemRole.SpanningRole, self.tableHistory)
+        self.gridLayout_2.addWidget(self.groupLock, 0, 1, 2, 1)
+        self.groupManual = QtWidgets.QGroupBox(parent=self.centralwidget)
+        self.groupManual.setObjectName("groupManual")
+        self.formLayout = QtWidgets.QFormLayout(self.groupManual)
+        self.formLayout.setObjectName("formLayout")
+        self.lblState = QtWidgets.QLabel(parent=self.groupManual)
+        self.lblState.setObjectName("lblState")
+        self.formLayout.setWidget(0, QtWidgets.QFormLayout.ItemRole.SpanningRole, self.lblState)
+        self.btnOpen = QtWidgets.QPushButton(parent=self.groupManual)
+        self.btnOpen.setObjectName("btnOpen")
+        self.formLayout.setWidget(2, QtWidgets.QFormLayout.ItemRole.FieldRole, self.btnOpen)
+        self.btnClose = QtWidgets.QPushButton(parent=self.groupManual)
+        self.btnClose.setObjectName("btnClose")
+        self.formLayout.setWidget(3, QtWidgets.QFormLayout.ItemRole.FieldRole, self.btnClose)
+        self.gridLayout_2.addWidget(self.groupManual, 0, 0, 1, 1)
+        self.verticalLayout.addLayout(self.gridLayout_2)
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
         self.menubar.setObjectName("menubar")
@@ -188,10 +206,6 @@ class Ui_MainWindow(object):
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.groupManual.setTitle(_translate("MainWindow", "Ручное управление "))
-        self.lblState.setText(_translate("MainWindow", "Состояние двери: Закрыта"))
-        self.btnOpen.setText(_translate("MainWindow", "Открыть "))
-        self.btnClose.setText(_translate("MainWindow", "Закрыть "))
         self.groupAuto.setTitle(_translate("MainWindow", "Авто"))
         self.btnAuto.setText(_translate("MainWindow", "Авто"))
         self.btnApply.setText(_translate("MainWindow", "Применить значения "))
@@ -202,3 +216,15 @@ class Ui_MainWindow(object):
         self.btnLock.setText(_translate("MainWindow", "Заблокировать "))
         self.btnUnlock.setText(_translate("MainWindow", "Разблокировать "))
         self.lblLockSt.setText(_translate("MainWindow", "Блокировка: Включена"))
+        item = self.tableHistory.horizontalHeaderItem(0)
+        item.setText(_translate("MainWindow", "Новый столбец"))
+        item = self.tableHistory.horizontalHeaderItem(1)
+        item.setText(_translate("MainWindow", "Событие "))
+        item = self.tableHistory.horizontalHeaderItem(2)
+        item.setText(_translate("MainWindow", "Расстояние "))
+        item = self.tableHistory.horizontalHeaderItem(3)
+        item.setText(_translate("MainWindow", "Время"))
+        self.groupManual.setTitle(_translate("MainWindow", "Ручное управление "))
+        self.lblState.setText(_translate("MainWindow", "Состояние двери: Закрыта"))
+        self.btnOpen.setText(_translate("MainWindow", "Открыть "))
+        self.btnClose.setText(_translate("MainWindow", "Закрыть "))

@@ -6,24 +6,22 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>686</width>
-    <height>593</height>
+    <width>890</width>
+    <height>613</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">/* --- Общие настройки окна --- */
-QMainWindow {
+   <string notr="true">QMainWindow {
     background-color: #f5f6fa;
 }
 
-/* --- Рамки для групп --- */
 QGroupBox {
     border: 2px solid #dcdde1;
     border-radius: 8px;
-    margin-top: 1.5em; /* Отступ сверху для заголовка */
+    margin-top: 1.5em;
     padding: 15px;
     background-color: #ffffff;
     font-weight: bold;
@@ -38,13 +36,11 @@ QGroupBox::title {
     color: #353b48;
 }
 
-/* --- Текст --- */
 QLabel {
     color: #2f3640;
     font-size: 13px;
 }
 
-/* --- Обычные кнопки --- */
 QPushButton {
     background-color: #f1f2f6;
     border: 1px solid #ced6e0;
@@ -63,43 +59,52 @@ QPushButton:pressed {
     background-color: #ced6e0;
 }
 
-/* --- Цветные кнопки (Текст белый для контраста) --- */
-QPushButton#btnOpen { 
-    background-color: #2ed573; 
-    border: 1px solid #26a65b; 
-    color: #ffffff; 
+QPushButton#btnOpen {
+    background-color: #2ed573;
+    border: 1px solid #26a65b;
+    color: #ffffff;
 }
-QPushButton#btnOpen:hover { background-color: #26a65b; }
 
-QPushButton#btnClose { 
-    background-color: #ff4757; 
-    border: 1px solid #e84118; 
-    color: #ffffff; 
+QPushButton#btnOpen:hover {
+    background-color: #26a65b;
 }
-QPushButton#btnClose:hover { background-color: #e84118; }
 
-QPushButton#btnLock { 
-    background-color: #c0392b; 
-    border: 1px solid #962d22; 
-    color: #ffffff; 
+QPushButton#btnClose {
+    background-color: #ff4757;
+    border: 1px solid #e84118;
+    color: #ffffff;
 }
-QPushButton#btnLock:hover { background-color: #962d22; }
 
-QPushButton#btnUnlock { 
-    background-color: #ffa502; 
-    border: 1px solid #e67e22; 
-    color: #ffffff; /* Сделал текст белым */
+QPushButton#btnClose:hover {
+    background-color: #e84118;
 }
-QPushButton#btnUnlock:hover { background-color: #e67e22; }
 
-/* --- Неактивные кнопки --- */
+QPushButton#btnLock {
+    background-color: #c0392b;
+    border: 1px solid #962d22;
+    color: #ffffff;
+}
+
+QPushButton#btnLock:hover {
+    background-color: #962d22;
+}
+
+QPushButton#btnUnlock {
+    background-color: #ffa502;
+    border: 1px solid #e67e22;
+    color: #ffffff;
+}
+
+QPushButton#btnUnlock:hover {
+    background-color: #e67e22;
+}
+
 QPushButton:disabled {
     background-color: #f1f2f6;
     color: #a4b0be;
     border: 1px solid #ced6e0;
 }
 
-/* --- Поле ввода (SpinBox) --- */
 QSpinBox {
     background-color: #ffffff;
     border: 2px solid #ced6e0;
@@ -109,6 +114,7 @@ QSpinBox {
     font-weight: bold;
     min-width: 60px;
 }
+
 QSpinBox:focus {
     border-color: #3498db;
 }</string>
@@ -117,129 +123,146 @@ QSpinBox:focus {
    <property name="styleSheet">
     <string notr="true"/>
    </property>
-   <widget class="QWidget" name="verticalLayoutWidget_2">
-    <property name="geometry">
-     <rect>
-      <x>40</x>
-      <y>20</y>
-      <width>628</width>
-      <height>486</height>
-     </rect>
-    </property>
-    <layout class="QVBoxLayout" name="mainLaayout">
-     <item>
-      <layout class="QVBoxLayout" name="GroupLock">
-       <item>
-        <widget class="QGroupBox" name="groupManual">
-         <property name="title">
-          <string>Ручное управление </string>
-         </property>
-         <layout class="QFormLayout" name="formLayout">
-          <item row="0" column="0" colspan="2">
-           <widget class="QLabel" name="lblState">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QGridLayout" name="gridLayout_2">
+      <item row="1" column="0">
+       <widget class="QGroupBox" name="groupAuto">
+        <property name="title">
+         <string>Авто</string>
+        </property>
+        <layout class="QGridLayout" name="gridLayout">
+         <item row="5" column="2">
+          <widget class="QPushButton" name="btnAuto">
+           <property name="text">
+            <string>Авто</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="QPushButton" name="btnApply">
+           <property name="text">
+            <string>Применить значения </string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QPushButton" name="btnManual">
+           <property name="text">
+            <string>Ручной </string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QLabel" name="lblDist">
+           <property name="text">
+            <string>Растояние: 35см</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="lblMode">
+           <property name="text">
+            <string>Режим: Авто</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QSpinBox" name="spinDist"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <layout class="QVBoxLayout" name="GroupLock"/>
+      </item>
+      <item row="0" column="1" rowspan="2">
+       <widget class="QGroupBox" name="groupLock">
+        <property name="title">
+         <string>Блокировка</string>
+        </property>
+        <layout class="QFormLayout" name="formLayout_2">
+         <item row="2" column="0">
+          <widget class="QPushButton" name="btnLock">
+           <property name="text">
+            <string>Заблокировать </string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QPushButton" name="btnUnlock">
+           <property name="text">
+            <string>Разблокировать </string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" colspan="2">
+          <widget class="QLabel" name="lblLockSt">
+           <property name="text">
+            <string>Блокировка: Включена</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0" colspan="2">
+          <widget class="QTableWidget" name="tableHistory">
+           <column>
             <property name="text">
-             <string>Состояние двери: Закрыта</string>
+             <string>Новый столбец</string>
             </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QPushButton" name="btnOpen">
+           </column>
+           <column>
             <property name="text">
-             <string>Открыть </string>
+             <string>Событие </string>
             </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QPushButton" name="btnClose">
+           </column>
+           <column>
             <property name="text">
-             <string>Закрыть </string>
+             <string>Расстояние </string>
             </property>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <widget class="QGroupBox" name="groupAuto">
-       <property name="title">
-        <string>Авто</string>
-       </property>
-       <layout class="QGridLayout" name="gridLayout">
-        <item row="0" column="1">
-         <widget class="QSpinBox" name="spinDist"/>
-        </item>
-        <item row="5" column="2">
-         <widget class="QPushButton" name="btnAuto">
-          <property name="text">
-           <string>Авто</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="2">
-         <widget class="QPushButton" name="btnApply">
-          <property name="text">
-           <string>Применить значения </string>
-          </property>
-         </widget>
-        </item>
-        <item row="5" column="1">
-         <widget class="QPushButton" name="btnManual">
-          <property name="text">
-           <string>Ручной </string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="0">
-         <widget class="QLabel" name="lblDist">
-          <property name="text">
-           <string>Растояние: 35см</string>
-          </property>
-         </widget>
-        </item>
-        <item row="5" column="0">
-         <widget class="QLabel" name="lblMode">
-          <property name="text">
-           <string>Режим: Авто</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item>
-      <widget class="QGroupBox" name="groupLock">
-       <property name="title">
-        <string>Блокировка</string>
-       </property>
-       <layout class="QFormLayout" name="formLayout_2">
-        <item row="2" column="0">
-         <widget class="QPushButton" name="btnLock">
-          <property name="text">
-           <string>Заблокировать </string>
-          </property>
-         </widget>
-        </item>
-        <item row="2" column="1">
-         <widget class="QPushButton" name="btnUnlock">
-          <property name="text">
-           <string>Разблокировать </string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0" colspan="2">
-         <widget class="QLabel" name="lblLockSt">
-          <property name="text">
-           <string>Блокировка: Включена</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-    </layout>
-   </widget>
+           </column>
+           <column>
+            <property name="text">
+             <string>Время</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QGroupBox" name="groupManual">
+        <property name="title">
+         <string>Ручное управление </string>
+        </property>
+        <layout class="QFormLayout" name="formLayout">
+         <item row="0" column="0" colspan="2">
+          <widget class="QLabel" name="lblState">
+           <property name="text">
+            <string>Состояние двери: Закрыта</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QPushButton" name="btnOpen">
+           <property name="text">
+            <string>Открыть </string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QPushButton" name="btnClose">
+           <property name="text">
+            <string>Закрыть </string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
   </widget>
   <widget class="QMenuBar" name="menubar"/>
   <widget class="QStatusBar" name="statusbar"/>
