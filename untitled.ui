@@ -149,7 +149,7 @@ QSpinBox:focus {
          <item row="0" column="0">
           <widget class="QLabel" name="lblDist">
            <property name="text">
-            <string>Растояние: 35см</string>
+            <string>Растояние:</string>
            </property>
           </widget>
          </item>

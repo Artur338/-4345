@@ -119,7 +119,7 @@ class DoorApp(QMainWindow):
 
     def refresh(self):
         u, manual = self.ui, self.mode == "manual"
-        u.lblDist.setText(f"Расстояние: {self.dist} см" + (" (объект)" if self.present else ""))
+        u.lblDist.setText(f"Расстояние:")
         u.lblMode.setText("Режим: " + ("Ручной" if manual else "Авто"))
         u.lblState.setText("Состояние двери: " + ("Открыта" if self.door else "Закрыта"))
         u.lblLockSt.setText("Блокировка: " + ("Заблокирована" if self.locked else "Разблокирована"))

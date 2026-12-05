@@ -214,7 +214,7 @@ class Ui_MainWindow(object):
         self.groupAuto.setTitle(_translate("MainWindow", "Авто"))
         self.btnAuto.setText(_translate("MainWindow", "Авто"))
         self.btnApply.setText(_translate("MainWindow", "Применить значения "))
-        self.lblDist.setText(_translate("MainWindow", "Растояние: 35см"))
+        self.lblDist.setText(_translate("MainWindow", "Растояние:"))
         self.btnManual.setText(_translate("MainWindow", "Ручной "))
         self.lblMode.setText(_translate("MainWindow", "Режим: Авто"))
         self.pushButton.setText(_translate("MainWindow", "Очистить "))
