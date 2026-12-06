@@ -1,11 +1,12 @@
-import sys, random, time
+import sys, time
 from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem, QHeaderView
 from PyQt6.QtCore import QTimer
 from untitled import Ui_MainWindow
 import db
+import serial_port
 
-DELAY = 3  # задержка закрытия после освобождения зоны, сек
-OPEN_ANGLE, CLOSED_ANGLE = 90, 0  # положение сервопривода
+DELAY = 3
+OPEN_ANGLE, CLOSED_ANGLE = 90, 0
 
 
 class DoorApp(QMainWindow):
@@ -14,13 +15,10 @@ class DoorApp(QMainWindow):
         self.ui = u = Ui_MainWindow()
         u.setupUi(self)
         db.init_db()
-        if not db.last_records(1):
-            db.fill_random(30)
-        last = db.last_records(1)[0]
         s = db.get_settings()
         self.mode, self.limit, self.locked = s["mode"], int(s["threshold_distance"]), bool(s["locked"])
-        self.door = last["state"] == "open" and not self.locked
-        self.present, self.dist, self.free_since = False, 100, None
+        self.door = False
+        self.present, self.dist, self.free_since = False, 0, None
 
         u.spinDist.setRange(10, 200)
         u.spinDist.setValue(self.limit)
@@ -35,13 +33,15 @@ class DoorApp(QMainWindow):
         u.btnApply.clicked.connect(self.apply_limit)
         u.pushButton.clicked.connect(self.clear_log)
 
+        if not serial_port.open_port():
+            self.statusBar().showMessage(f"Arduino не найдена на {serial_port.PORT}")
+
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.tick)
         self.timer.start(1000)
         self.refresh()
 
     def record(self, *events):
-        """Запись измерения в БД + событий к нему."""
         mid = db.add_measurement(self.dist, OPEN_ANGLE if self.door else CLOSED_ANGLE,
                                  "open" if self.door else "closed")
         msg = "; ".join(e for e in events if e)
@@ -49,22 +49,17 @@ class DoorApp(QMainWindow):
             db.add_event(mid, msg)
         self.refresh()
 
-    def read_sensor(self):
-        """Имитация датчика: объект появляется и уходит случайно."""
-        if random.random() < (0.3 if self.present else 0.25):
-            self.present = not self.present
-        if self.present:
-            self.dist = random.randint(5, self.limit - 1)
-        else:
-            self.dist = random.randint(self.limit, max(100, self.limit + 20))
-
     def tick(self):
-        self.read_sensor()
+        dist = serial_port.read_distance()
+        if dist is None:
+            return
+        self.dist = dist
+        self.present = dist < self.limit
         events = []
         if self.mode == "auto":
             if self.present:
                 self.free_since = None
-                events.append(self.set_door(True, "Открытие (авто)"))  # открыть / удерживать
+                events.append(self.set_door(True, "Открытие (авто)"))
             elif self.door:
                 self.free_since = self.free_since or time.time()
                 if time.time() - self.free_since >= DELAY:
@@ -72,10 +67,11 @@ class DoorApp(QMainWindow):
         self.record(*events)
 
     def set_door(self, open_, event):
-        if open_ == self.door or (open_ and self.locked):  # замок не даёт открыть
+        if open_ == self.door or (open_ and self.locked):
             return None
         self.door = open_
         self.free_since = None
+        serial_port.send_command("OPEN" if open_ else "CLOSE")
         return event
 
     def manual_open(self):
@@ -86,7 +82,7 @@ class DoorApp(QMainWindow):
             self.record(self.set_door(True, "Открытие (ручное)"))
 
     def set_lock(self, value):
-        if value and self.door and self.present:  # нельзя запереть, пока в проёме объект
+        if value and self.door and self.present:
             self.statusBar().showMessage("Нельзя заблокировать: в зоне двери есть объект", 3000)
             self.record("Закрытие заблокировано")
             return
@@ -96,7 +92,7 @@ class DoorApp(QMainWindow):
         self.record(closed, "Заблокирована" if value else "Разблокирована")
 
     def manual_close(self):
-        if self.present:  # блокировка закрытия при наличии объекта
+        if self.present:
             self.statusBar().showMessage("Закрытие заблокировано: в зоне двери есть объект", 3000)
             self.record("Закрытие заблокировано")
         else:
@@ -117,9 +113,13 @@ class DoorApp(QMainWindow):
         db.clear_history()
         self.refresh()
 
+    def closeEvent(self, event):
+        serial_port.close_port()
+        event.accept()
+
     def refresh(self):
         u, manual = self.ui, self.mode == "manual"
-        u.lblDist.setText(f"Расстояние:")
+        u.lblDist.setText(f"Расстояние:  ")
         u.lblMode.setText("Режим: " + ("Ручной" if manual else "Авто"))
         u.lblState.setText("Состояние двери: " + ("Открыта" if self.door else "Закрыта"))
         u.lblLockSt.setText("Блокировка: " + ("Заблокирована" if self.locked else "Разблокирована"))

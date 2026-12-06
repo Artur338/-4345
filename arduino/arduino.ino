@@ -1,16 +1,15 @@
 #include <Servo.h>
 
-const int TRIG_PIN = 9;     // HC-SR04 TRIG
-const int ECHO_PIN = 10;    // HC-SR04 ECHO
-const int SERVO_PIN = 6;    // сигнал сервопривода
+const int TRIG_PIN = 9;     
+const int ECHO_PIN = 10;  
+const int SERVO_PIN = 6;   
 
-const int ANGLE_CLOSED = 0;   // дверь закрыта
-const int ANGLE_OPEN = 90;    // дверь открыта
-
+const int ANGLE_CLOSED = 0;  
+const int ANGLE_OPEN = 90;    
 Servo doorServo;
 String command = "";
 
-// Расстояние до объекта в см (400, если эхо не получено)
+
 int readDistance() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -31,11 +30,9 @@ void setup() {
 }
 
 void loop() {
-  // 1. Отправляем расстояние: DIST:<число>
   Serial.print("DIST:");
   Serial.println(readDistance());
 
-  // 2. Принимаем команды от Python: OPEN / CLOSE
   while (Serial.available()) {
     char c = Serial.read();
     if (c == '\n') {

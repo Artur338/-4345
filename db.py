@@ -1,6 +1,5 @@
-import sqlite3, random
+import sqlite3
 from contextlib import closing
-from datetime import datetime, timedelta
 from pathlib import Path
 
 DB_PATH = Path(__file__).parent / "app.db"
@@ -28,10 +27,6 @@ CREATE TABLE IF NOT EXISTS events (
 INSERT OR IGNORE INTO settings (id, threshold_distance, mode) VALUES (1, 35, 'auto');
 """
 
-MESSAGES = ["Открытие (авто)", "Закрытие (авто)", "Открытие (ручное)", "Закрытие (ручное)",
-            "Закрытие заблокировано", "Заблокирована", "Разблокирована", "Открытие заблокировано (замок)"]
-
-
 def connect():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -40,11 +35,11 @@ def connect():
 
 
 def init_db():
-    """Файл есть -> ничего не трогает, данные копятся. Файла нет -> создаёт app.db."""
+
     with closing(connect()) as conn:
         conn.executescript(SCHEMA)
         cols = [r["name"] for r in conn.execute("PRAGMA table_info(settings)")]
-        if "locked" not in cols:  # старый app.db без замка
+        if "locked" not in cols:
             conn.execute("ALTER TABLE settings ADD COLUMN locked INTEGER NOT NULL DEFAULT 0")
         conn.commit()
 
@@ -96,20 +91,9 @@ def last_records(limit=50):
         return [dict(r) for r in rows]
 
 
-def fill_random(n=30):
-    """Заполнение случайными числами (модуль random)."""
-    now = datetime.now()
-    for i in range(n, 0, -1):
-        state = random.choice(["closed", "open"])
-        when = (now - timedelta(seconds=i * random.randint(1, 5))).strftime("%Y-%m-%d %H:%M:%S")
-        mid = add_measurement(random.randint(5, 100), 90 if state == "open" else 0, state, when)
-        if random.random() < 0.4:
-            add_event(mid, random.choice(MESSAGES))
-
-
 def clear_history():
     with closing(connect()) as conn:
-        conn.execute("DELETE FROM measurements")  # events удалятся каскадом
+        conn.execute("DELETE FROM measurements")
         conn.commit()
 
 
