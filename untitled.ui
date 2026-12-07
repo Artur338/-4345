@@ -177,6 +177,16 @@ QSpinBox:focus {
            </property>
           </widget>
          </item>
+         <item row="6" column="0">
+          <widget class="QLabel" name="lblTime">
+           <property name="text">
+            <string>Дверь открыта: 0 сек</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QSpinBox" name="spinTime"/>
+         </item>
         </layout>
        </widget>
       </item>
